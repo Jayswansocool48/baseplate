@@ -70,9 +70,16 @@ class Item:
     scaled: bool = False
     image: bool = False
     depth: int = 0
+    ipath: tuple = ()                  # child indices from the ScreenGui down
+    parent_box: tuple = (0, 0, 0, 0)   # content box of the parent (x, y, w, h)
+    anchor: tuple = (0, 0)
+    placeholder: bool = False          # text is a TextBox's PlaceholderText
+    hidden: bool = False               # Visible = false (kept only for the designer)
     notes: list = field(default_factory=list)
 
     def contains(self, px, py):
+        if self.hidden:
+            return False
         if self.clip:
             cx, cy, cw, ch = self.clip
             if not (cx <= px <= cx + cw and cy <= py <= cy + ch):
@@ -104,8 +111,10 @@ def _intersect(a, b):
     return (x1, y1, max(0, x2 - x1), max(0, y2 - y1))
 
 
-def layout(model: dict, sw: int, sh: int) -> tuple[list[Item], list[str]]:
-    """ScreenGui model -> Items in paint order (back to front), plus notes."""
+def layout(model: dict, sw: int, sh: int,
+           include_hidden: bool = False) -> tuple[list[Item], list[str]]:
+    """ScreenGui model -> Items in paint order (back to front), plus notes.
+    include_hidden keeps invisible elements (marked hidden) so they can be edited."""
     notes: list[str] = []
     if not isinstance(model, dict) or model.get("ClassName") != "ScreenGui":
         return [], ["This file isn't a ScreenGui, so there's nothing to preview."]
@@ -116,8 +125,8 @@ def layout(model: dict, sw: int, sh: int) -> tuple[list[Item], list[str]]:
     items: list[Item] = []
     warned = set()
 
-    def walk(nodes, px, py, pw, ph, clip, path, depth):
-        kids = [n for n in nodes if n.get("ClassName") in GUI_OBJECTS]
+    def walk(nodes, px, py, pw, ph, clip, path, depth, ipath, hidden=False):
+        kids = [(i, n) for i, n in enumerate(nodes) if n.get("ClassName") in GUI_OBJECTS]
         for n in _children_of_unknown(nodes):
             cls = n.get("ClassName")
             if cls in ("UIListLayout", "UIGridLayout", "UIAspectRatioConstraint",
@@ -125,11 +134,12 @@ def layout(model: dict, sw: int, sh: int) -> tuple[list[Item], list[str]]:
                 warned.add(cls)
                 notes.append(f"{cls} isn't simulated; positions may differ in Roblox.")
         # stable sort by ZIndex, like ZIndexBehavior.Sibling
-        kids = sorted(enumerate(kids),
+        kids = sorted(kids,
                       key=lambda t: (int(prop(t[1].get("Properties") or {}, "ZIndex", 1) or 1), t[0]))
-        for _i, n in kids:
+        for i, n in kids:
             p = n.get("Properties") or {}
-            if prop(p, "Visible", True) is False:
+            gone = hidden or prop(p, "Visible", True) is False
+            if gone and not include_hidden:
                 continue
             cls = n["ClassName"]
             name = n.get("Name", cls)
@@ -140,7 +150,9 @@ def layout(model: dict, sw: int, sh: int) -> tuple[list[Item], list[str]]:
             x = px + pxs * pw + pxo - float(ax) * w
             y = py + pys * ph + pyo - float(ay) * h
             it = Item(name=name, cls=cls, x=x, y=y, w=w, h=h,
-                      path=f"{path}/{name}", clip=clip, depth=depth)
+                      path=f"{path}/{name}", clip=clip, depth=depth,
+                      ipath=ipath + (i,), parent_box=(px, py, pw, ph),
+                      anchor=(float(ax), float(ay)), hidden=gone)
             alpha = 1 - float(prop(p, "BackgroundTransparency", 0) or 0)
             if alpha > 0:
                 it.bg = _color(prop(p, "BackgroundColor3"), DEFAULT_BG) + (alpha,)
@@ -156,7 +168,12 @@ def layout(model: dict, sw: int, sh: int) -> tuple[list[Item], list[str]]:
             if cls in TEXT_CLASSES:
                 it.text = str(prop(p, "Text", DEFAULT_TEXT[cls]) or "")
                 ta = 1 - float(prop(p, "TextTransparency", 0) or 0)
-                it.text_color = _color(prop(p, "TextColor3"), DEFAULT_TEXT_COLOR) + (ta,)
+                color = _color(prop(p, "TextColor3"), DEFAULT_TEXT_COLOR)
+                if cls == "TextBox" and not it.text:
+                    it.text = str(prop(p, "PlaceholderText", "") or "")
+                    it.placeholder = True
+                    color = _color(prop(p, "PlaceholderColor3"), (0.7, 0.7, 0.7))
+                it.text_color = color + (ta,)
                 it.text_size = float(prop(p, "TextSize", 14) or 14)
                 it.text_x = int(prop(p, "TextXAlignment", 2))
                 it.text_y = int(prop(p, "TextYAlignment", 1))
@@ -174,9 +191,9 @@ def layout(model: dict, sw: int, sh: int) -> tuple[list[Item], list[str]]:
                 t = _pad(pad, "PaddingTop", h)
                 b = _pad(pad, "PaddingBottom", h)
                 cx, cy, cw, ch = x + l, y + t, max(0, w - l - r), max(0, h - t - b)
-            walk(_children(n), cx, cy, cw, ch, child_clip, it.path, depth + 1)
+            walk(_children(n), cx, cy, cw, ch, child_clip, it.path, depth + 1, it.ipath, gone)
 
-    walk(_children(model), 0, top, sw, sh - top, None, "", 0)
+    walk(_children(model), 0, top, sw, sh - top, None, "", 0, ())
     return items, notes
 
 
@@ -215,7 +232,8 @@ def _rounded(cr, x, y, w, h, r):
     cr.close_path()
 
 
-def draw(cr, items, sw, sh, top_inset_shown, hover=None, pressed=None, font="Sans"):
+def draw(cr, items, sw, sh, top_inset_shown, hover=None, pressed=None, font="Sans",
+         hover_outline=True):
     """Paint items onto a cairo context already scaled to screen pixels."""
     from gi.repository import Pango, PangoCairo
 
@@ -232,6 +250,8 @@ def draw(cr, items, sw, sh, top_inset_shown, hover=None, pressed=None, font="San
         cr.fill()
 
     for it in items:
+        if it.hidden:
+            continue
         cr.save()
         if it.clip:
             cr.rectangle(*it.clip)
@@ -294,7 +314,7 @@ def draw(cr, items, sw, sh, top_inset_shown, hover=None, pressed=None, font="San
             PangoCairo.show_layout(cr, layout_)
         cr.restore()
 
-    if hover:  # outline what the mouse is over (helps find layers)
+    if hover and hover_outline:  # outline what the mouse is over (helps find layers)
         cr.set_source_rgba(1, 0.8, 0.1, 0.95)
         cr.set_line_width(2)
         cr.rectangle(hover.x, hover.y, hover.w, hover.h)

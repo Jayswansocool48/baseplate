@@ -62,7 +62,7 @@ RuntimeRepo={flathub}
 To uninstall, use the app's menu → <b>Uninstall Baseplate…</b>, or the COSMIC Store.</p>
 <p>Other files: <a href="baseplate.flatpakrepo">repository file</a> ·
 <a href="Baseplate.flatpak">offline installer</a> · <a href="{home}">source code</a></p>
-<p><small>Not affiliated with or endorsed by Roblox Corporation or Figma, Inc.</small></p>
+<p><small>Not affiliated with or endorsed by Roblox Corporation</small></p>
 </body></html>
 """)
     print("Wrote install files for", base)

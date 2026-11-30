@@ -16,8 +16,8 @@ from pathlib import Path
 
 APP_ID = "io.github.jayswansocool48.Baseplate"
 APP_NAME = "Baseplate"
-APP_VERSION = "2.0.0"
-LEGAL_VERSION = "2026-10-13"  # bump when legal docs change -> asks for consent again
+APP_VERSION = "3.0.0"
+LEGAL_VERSION = "2026-11-30"  # bump when legal docs change -> asks for consent again
 DEFAULT_PORT = 34872  # Rojo's default port
 
 SCRIPT_KINDS = {
@@ -238,6 +238,17 @@ def delete_file(name: str, rel: str):
         write_project_file(name)
 
 
+def restore_file(name: str, rel: str, text: str):
+    """Put a just-deleted file back (the Undo on the delete toast)."""
+    target = _inside(project_path(name), project_path(name) / rel)
+    if target.exists():
+        raise BaseplateError(f"{target.name} already exists again, so it wasn't replaced.")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    write_file(name, rel, text)
+    if rel.startswith("src/gui/"):
+        write_project_file(name)
+
+
 SCRIPT_TEMPLATES = {
     "Script": '-- {name} (server)\n\nlocal Players = game:GetService("Players")\n\n'
               'Players.PlayerAdded:Connect(function(player)\n'
@@ -391,6 +402,17 @@ def delete_all_data():
     for d in (data_dir(), config_dir(), cache_dir()):
         if d.exists():
             shutil.rmtree(d)
+
+
+def remove_figma_leftovers():
+    """Older versions had a Figma tab. Its token, browser cookies and link
+    files aren't used any more, so they're deleted."""
+    (config_dir() / "figma-token").unlink(missing_ok=True)
+    shutil.rmtree(data_dir() / "figma-web", ignore_errors=True)
+    root = data_dir() / "projects"
+    if root.is_dir():
+        for links in root.glob("*/figma-links.json"):
+            links.unlink(missing_ok=True)
 
 
 # ---------------------------------------------------------------- legacy install

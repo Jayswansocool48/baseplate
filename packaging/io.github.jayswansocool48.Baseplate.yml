@@ -10,8 +10,8 @@ finish-args:
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
-  - --device=dri                 # WebKit (Figma tab) drawing
-  - --share=network              # Figma tab + Figma API; Rojo talks to Studio on localhost
+  - --device=dri                 # GPU drawing
+  - --share=network              # Claude/ChatGPT/Ollama assistant; Rojo talks to Studio on localhost
   - --socket=pulseaudio          # sound effects
   - --filesystem=xdg-data/roblox-vault:ro   # copy projects from the zip version once
   - --filesystem=~/.var/app/io.github.jayswansocool48.RobloxVault/data/roblox-vault:ro  # and from Roblox Vault

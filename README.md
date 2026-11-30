@@ -1,9 +1,12 @@
 # Baseplate
 
-A dark studio for Pop!_OS where each of your Roblox systems (inventory, shop,
-quests…) lives as its own project: scripts, GUIs and notes. Design GUIs in Figma,
-preview them, ask the AI assistant for help, and live-sync everything into
-Roblox Studio with Rojo.
+A dark studio for Linux where each of your Roblox systems (inventory, shop,
+quests…) lives as its own project: scripts, GUIs and notes. Write Luau, draw
+GUIs in the built-in designer, ask the AI assistant for help, and live-sync
+everything into Roblox Studio with Rojo.
+
+Runs on any distro with Flatpak: Bazzite, Fedora, Ubuntu, Pop!_OS, Arch and
+others, on KDE Plasma, GNOME or COSMIC.
 
 Baseplate was called Roblox Vault. Your systems are copied over on first start,
 and the app offers to remove the old version.
@@ -21,14 +24,14 @@ Applications like any other app.
 
 ## Update
 
-Updates show up in the **COSMIC Store** under Updates, next to your other apps.
-From a terminal: `flatpak update`.
+Updates show up in your software center (Discover, GNOME Software or the COSMIC
+Store) next to your other apps. From a terminal: `flatpak update`.
 
 ## Uninstall
 
 In the app: **Menu → Uninstall Baseplate…**. It removes the app, its icon
 and all of its data, including Roblox Vault and the older zip version. You can also
-uninstall it from the COSMIC Store, or run:
+uninstall it from your software center, or run:
 
 ```bash
 flatpak uninstall --user --delete-data io.github.jayswansocool48.Baseplate
@@ -38,7 +41,7 @@ flatpak uninstall --user --delete-data io.github.jayswansocool48.Baseplate
 
 Rojo is built into the app.
 
-1. Install **Vinegar** from the COSMIC Store to run Roblox Studio on Linux.
+1. Install **Vinegar** (`org.vinegarhq.Vinegar` on Flathub) to run Roblox Studio on Linux.
 2. In Studio, get the **Rojo** plugin from the Creator Store.
 3. In Baseplate, pick a system and press **Sync** (Ctrl+R). In Studio:
    **Plugins → Rojo → Connect**. Every save now shows up in Studio.
@@ -65,49 +68,60 @@ system's file names and notes. Code in replies has buttons to **Apply to file**
 **Copy**. The assistant follows your naming rules: no `V2`, `_New` or `_Final`
 names.
 
-## The three tabs
+## Getting started
 
-- **Code**: edit scripts, GUI files and notes.
-- **Preview**: see the open GUI on a pretend Roblox screen. Switch screen size
-  (desktop, laptop, tablet, phone), hover to inspect elements, click buttons to
-  test them. It updates live as you type, and after Figma imports.
-- **Figma**: figma.com inside the app.
+The start page walks you through it:
 
-## Using Figma
+1. **Make a system** (Ctrl+Shift+N): one feature of your game, like `ShopSystem`.
+2. **Add scripts and GUIs** (Ctrl+N): the dialog explains each kind (GUI,
+   server script, client script, shared module) and checks the name as you type.
+3. **Sync** (Ctrl+R) and connect the Rojo plugin in Studio.
 
-1. Open the **Figma** tab and press **Open Figma**. Sign in with your Figma email
-   and password. Google sign-in usually refuses to work inside apps.
-2. **Connect once.** Press **Connect Figma**. A bar explains the steps: in Figma
-   click your name → Settings → Security → Generate new token (*File content:
-   read-only*) → **Copy**. The app grabs it automatically; there's nothing to paste.
-   Tokens expire (Figma's maximum is 90 days); when one does, the app asks you to connect again.
-3. Open a design file, **click a frame**, press **Import selected frame**
-   (Ctrl+I). It becomes a GUI named after the frame and opens in Preview. No
-   frame selected? You get a list of the file's frames to pick from. If another
-   GUI already has that name, the app asks for a new one (it never makes
-   `Inventory2`-style copies).
-4. Change the design, then press **Update from Figma** (Ctrl+Shift+R). With Rojo
-   sync on, Studio updates too.
+Press **Ctrl+K** any time to find a command by name.
 
-**Figma's limits.** Each import or update uses Figma API requests, and Figma caps
-them: free and View/Collab seats can get as few as **20 a month**; paid Full/Dev
-seats get 10 or more a minute. So the app never checks Figma automatically.
-Selecting the frame before importing saves a request, and Update fetches all GUIs
-from the same file in one request.
+## The two tabs
 
-| Figma | Roblox |
-|---|---|
-| Frame / group / rectangle | Frame |
-| Text | TextLabel (size, colour, alignment) |
-| Layer named `Button…` / `…Btn` | TextButton |
-| Corner radius / ellipse | UICorner |
-| Stroke | UIStroke |
-| Image fill | ImageLabel (upload the image to Roblox, paste its asset ID) |
-| Layer order | ZIndex |
+- **Code**: edit scripts, notes and a GUI's raw JSON.
+- **Design**: opens by itself when you pick a GUI. Draw and edit it on a
+  pretend Roblox screen.
 
-**Limits.** Fonts use Roblox's default. Vectors and icons arrive as plain boxes;
-export them as images. An update overwrites edits made to that GUI in the app.
-Changes only flow from Figma to Roblox: Figma's API can't write designs back.
+## Designing GUIs
+
+Pick a tool, then drag on the screen. Click without dragging for a default size.
+
+| Tool | Key | Makes |
+|---|---|---|
+| Select | V | Click to select, drag to move, drag a handle to resize |
+| Frame | F | Frame: a box that holds other elements |
+| Text | T | TextLabel |
+| Button | B | TextButton |
+| Text box | X | TextBox players can type into |
+| Image | I | ImageLabel (paste the Roblox asset ID on the right) |
+
+- Things you draw inside a frame become its children.
+- Edges and centres **snap** to the parent and to siblings (pink guides). Hold
+  Alt to drag freely.
+- The panel on the right edits the selection: name, visibility, position and
+  size, **Grow with the screen** (scale instead of pixels), what it's **pinned
+  to** (anchor point), fill colour and opacity, corner radius, border, and text.
+  With nothing selected it shows the screen's settings.
+- **Layers** lists every element, hidden ones too. Arrange, duplicate and
+  delete from its buttons.
+- Arrow keys nudge (Shift: 10 px), Ctrl+D duplicates, Delete removes,
+  Ctrl+Z / Ctrl+Shift+Z undo and redo, Ctrl+click selects the frame behind.
+- Switch the screen size (desktop, laptop, tablet, phone) to check every device.
+- **Try it** (P) lets you hover and click buttons like a player.
+
+Every change also updates the GUI's JSON in the Code tab, so you can edit
+either way. Save with Ctrl+S; with sync on, Studio updates.
+
+**Limits.** The canvas is an approximation: Roblox fonts, images,
+UIListLayout/UIGridLayout and scripts aren't simulated. Upload images to Roblox
+yourself and paste the asset ID.
+
+Baseplate 2.x had a Figma tab. 3.0 replaced it with the Design tab; GUIs you
+imported from Figma open in the designer like any other, and the old Figma
+token and cookies are deleted on first start.
 
 ## How projects are laid out
 
@@ -127,7 +141,7 @@ system and change it in place.
 
 ## Sound effects
 
-Short sounds play for saves, imports, sync, deletes and errors. Turn them off with
+Short sounds play for new files, sync, deletes and errors. Turn them off with
 **Menu → Sound effects**. They're made from scratch by `tools/make_sounds.py`.
 
 ## Developing
@@ -155,7 +169,7 @@ on GitHub Pages, builds the app and installs it.
 ```
 
 Every push to `main` is tested, built and published by
-`.github/workflows/flatpak.yml`. The COSMIC Store then offers the update.
+`.github/workflows/flatpak.yml`. Software centers then offer the update.
 
 ## Legal
 
@@ -163,4 +177,4 @@ Privacy policy, terms and the other policies are in `baseplate/legal/` and insid
 the app (Menu → Legal & privacy). See [COMPLIANCE.md](COMPLIANCE.md) for the
 20-item checklist. MIT License.
 
-Not affiliated with or endorsed by Roblox Corporation or Figma, Inc.
+Not affiliated with or endorsed by Roblox Corporation.

@@ -1,13 +1,12 @@
 PRIVACY POLICY
-Version 2026-10-13
+Version 2026-11-30
 
 Who we are
 Baseplate is made by {owner_name}. Contact: {contact}
 
 Short version
 Baseplate collects nothing. Everything you make stays on your computer. It
-only goes online when you use the Figma tab, or the assistant with Claude or
-ChatGPT. With Ollama, the assistant runs entirely on your computer.
+only goes online when you use the assistant with Claude or ChatGPT. With Ollama, the assistant runs entirely on your computer.
 
 What is stored, and where
 Everything lives in the app's own folder, ~/.var/app/io.github.jayswansocool48.Baseplate :
@@ -17,10 +16,6 @@ Everything lives in the app's own folder, ~/.var/app/io.github.jayswansocool48.B
   config/baseplate/settings.json
 - Your Claude or ChatGPT API keys, only if you add them:
   config/baseplate/ai-keys.json (readable only by your user account)
-- Your Figma token, only if you connect Figma: config/baseplate/figma-token
-- Figma's own cookies for the Figma tab, only if you open it:
-  data/baseplate/figma-web
-- Which GUIs came from which Figma frame: figma-links.json inside each project
 Assistant chats are kept only while the app is open and are not saved.
 None of these files leave your computer unless you copy them yourself.
 
@@ -44,25 +39,15 @@ You choose which assistant to use in Assistant settings:
   before sending. What Anthropic or OpenAI do with it is covered by their own
   privacy policies and API terms.
 
-Figma tab (optional). The Figma tab is a small web browser showing figma.com.
-It loads nothing until you open it. While you use it, you are using Figma's
-website directly: Figma receives what any browser sends it and stores its own
-sign-in cookies (see above). That is covered by Figma's privacy policy, not
-this one. Menu -> Figma -> Sign out deletes them.
-
-Connecting Figma. When you press Connect, the app watches your clipboard ONLY
-while the "Connecting" bar is showing, ONLY looks for text starting with
-"figd_", and ignores everything else. When it finds your token it stops
-watching, saves it and wipes it from the clipboard. Nothing is sent to Figma
-until you import. If Figma rejects the token, the app deletes it.
-
-Importing. When you press Import or Update, the app sends the token and the
-file/frame ID to api.figma.com and reads back that frame's layers.
+Figma. Earlier versions had an optional Figma tab. Version 3.0 replaced it
+with the built-in Design tab, which works offline. On first start, 3.0 deletes
+anything the Figma tab left behind (the Figma token, Figma's cookies and
+figma-links.json files).
 
 Sync. When you turn on Sync, Rojo listens only on "localhost", so only
 programs on your own computer (Roblox Studio) can connect to it.
 
-Updates. The COSMIC Store checks GitHub Pages for new versions of the app.
+Updates. Your software center (Discover, GNOME Software or the COSMIC Store) checks GitHub Pages for new versions of the app.
 GitHub sees that request; the app itself sends nothing.
 
 Children
@@ -72,11 +57,11 @@ parent's OK. Claude and ChatGPT have their own age rules (see the Terms); a
 younger user should use Ollama or ask a parent.
 
 Deleting your data
-- Menu -> "Delete all my data..." removes every project, setting, API key, the
-  Figma token, the Figma tab's cookies and your consent record.
+- Menu -> "Delete all my data..." removes every project, setting, API key and
+  your consent record.
 - Menu -> "Uninstall Baseplate..." does all of that, removes the app and its
   icon, and also removes Roblox Vault and the older zip version's files.
-- Uninstalling from the COSMIC Store, or with
+- Uninstalling from your software center, or with
   "flatpak uninstall --delete-data io.github.jayswansocool48.Baseplate",
   removes the app folder listed above.
 - Messages already sent to Anthropic or OpenAI are handled under their

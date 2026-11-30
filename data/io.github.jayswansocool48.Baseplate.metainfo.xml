@@ -19,13 +19,13 @@
       <li>AI assistant: Claude, ChatGPT (your own API key) or Ollama (free, on your computer)</li>
       <li>Apply the assistant's code to a file, insert it, or save it as a new script</li>
       <li>Code editor with Luau highlighting</li>
-      <li>GUI preview on desktop, laptop, tablet and phone screen sizes</li>
-      <li>Figma tab: design a frame, import it as a Roblox ScreenGui, update it later</li>
+      <li>Design tab: draw frames, text, buttons, text boxes and images on a Roblox screen, with snapping, layers, undo and a property panel</li>
+      <li>Try your GUI like a player on desktop, laptop, tablet and phone screen sizes</li>
       <li>Live sync to Roblox Studio, or build a place file</li>
       <li>No account, no ads, no tracking</li>
     </ul>
     <p>
-      Not affiliated with or endorsed by Roblox Corporation, Figma, Inc.,
+      Not affiliated with or endorsed by Roblox Corporation,
       Anthropic or OpenAI.
     </p>
   </description>
@@ -46,7 +46,7 @@
     <keyword>Roblox</keyword>
     <keyword>Luau</keyword>
     <keyword>Rojo</keyword>
-    <keyword>Figma</keyword>
+    <keyword>GUI designer</keyword>
     <keyword>AI</keyword>
     <keyword>Claude</keyword>
     <keyword>ChatGPT</keyword>
@@ -65,6 +65,19 @@
     <color type="primary" scheme_preference="dark">#111316</color>
   </branding>
   <releases>
+    <release version="3.0.0" date="2026-11-30">
+      <description>
+        <p>A built-in GUI designer replaces the Figma tab, and the app is easier to find your way around.</p>
+        <ul>
+          <li>Design tab: draw, move and resize elements with snapping guides, edit colours, corners, borders and text on the right, undo and redo, then press Try it to click your buttons</li>
+          <li>One dialog to add a GUI or script, explaining what each kind is for</li>
+          <li>Ctrl+K finds any command by name</li>
+          <li>A start page explains the three steps, and files are grouped by where they run</li>
+          <li>Deleting a file shows an Undo button instead of a warning</li>
+          <li>The Figma tab and its sign-in are gone, and its leftovers are deleted</li>
+        </ul>
+      </description>
+    </release>
     <release version="2.0.0" date="2026-10-13">
       <description>
         <p>Roblox Vault is now Baseplate: new name, new icon and a dark studio redesign.</p>

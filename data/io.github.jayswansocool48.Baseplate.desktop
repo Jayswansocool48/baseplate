@@ -7,6 +7,6 @@ Exec=baseplate
 Icon=io.github.jayswansocool48.Baseplate
 Terminal=false
 Categories=Development;IDE;
-Keywords=roblox;luau;rojo;studio;scripts;gui;figma;ai;claude;chatgpt;ollama;
+Keywords=roblox;luau;rojo;studio;scripts;gui;designer;ai;claude;chatgpt;ollama;
 StartupNotify=true
 StartupWMClass=io.github.jayswansocool48.Baseplate

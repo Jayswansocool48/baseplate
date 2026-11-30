@@ -112,6 +112,21 @@ headerbar {{ border-bottom: 1px solid {border}; box-shadow: none; }}
 .bp-suggestion {{ border-radius: 999px; padding: 4px 12px; }}
 
 .bp-log {{ background: {code}; font-family: monospace; font-size: 12px; }}
+
+button.bp-chip {{ min-height: 0; padding: 1px 10px; box-shadow: none; }}
+button.bp-chip:hover {{ background: {border}; }}
+.bp-unsaved {{ color: {warning}; font-size: 12px; }}
+.bp-problem {{ color: {error}; font-size: 12px; }}
+.bp-step {{
+  min-width: 26px; min-height: 26px; border-radius: 999px;
+  background: alpha({accent}, 0.16); color: {accent_hover}; font-weight: 800;
+}}
+
+.bp-designbar {{ border-bottom: 1px solid {border}; }}
+.bp-designbar button:checked {{ background: alpha({accent}, 0.2); color: {accent_hover}; }}
+.bp-canvas {{ background: {code}; }}
+.bp-inspector {{ background: {panel}; border-left: 1px solid {border}; }}
+.bp-inspector list {{ background: transparent; }}
 """
 
 

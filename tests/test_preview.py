@@ -1,8 +1,7 @@
 import json
 import unittest
 
-from baseplate import core, figma, preview
-from tests.test_figma import FRAME
+from baseplate import core, preview
 
 
 class PreviewTests(unittest.TestCase):
@@ -18,21 +17,37 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(title.text, "Shop")
         self.assertIsNone(title.bg)  # BackgroundTransparency 1
 
-    def test_figma_import_previews_and_scales(self):
-        model, _ = figma.to_screengui(FRAME, scale=True)
-        model = json.loads(json.dumps(model))  # same as reading the saved file
+    def test_scaled_gui_and_hidden_elements(self):
+        model = {"ClassName": "ScreenGui", "Properties": {"IgnoreGuiInset": True},
+                 "Children": [
+                     {"Name": "Title", "ClassName": "TextLabel", "Properties": {
+                         "Size": {"UDim2": [[0.5, 0], [0, 40]]}}},
+                     {"Name": "Hidden", "ClassName": "Frame", "Properties": {
+                         "Visible": {"Bool": False}},
+                      "Children": [{"Name": "Inner", "ClassName": "Frame"}]},
+                     {"Name": "CloseButton", "ClassName": "TextButton", "Children": [
+                         {"ClassName": "UIStroke", "Properties": {"Thickness": 2}}]},
+                     {"Name": "Search", "ClassName": "TextBox", "Properties": {
+                         "PlaceholderText": "Find an item", "Position": [[0, 0], [0, 300]]}}]}
         big, _ = preview.layout(model, 1920, 1080)
         small, _ = preview.layout(model, 844, 390)
-        title_big = next(i for i in big if i.name == "Title")
-        title_small = next(i for i in small if i.name == "Title")
-        self.assertAlmostEqual(title_big.w, 960)
-        self.assertAlmostEqual(title_small.w, 422)
-        names = [i.name for i in big]
-        self.assertNotIn("Hidden", names)  # Visible = false is skipped
+        self.assertAlmostEqual(next(i for i in big if i.name == "Title").w, 960)
+        self.assertAlmostEqual(next(i for i in small if i.name == "Title").w, 422)
+        self.assertNotIn("Hidden", [i.name for i in big])  # Visible = false is skipped
         btn = next(i for i in big if i.name == "CloseButton")
         self.assertTrue(btn.clickable)
         self.assertEqual(btn.stroke[4], 2)
         self.assertIs(preview.hit(big, btn.x + 1, btn.y + 1), btn)
+        box = next(i for i in big if i.name == "Search")
+        self.assertEqual((box.text, box.placeholder), ("Find an item", True))
+        # the designer keeps hidden elements (and their children) so you can find them
+        every, _ = preview.layout(model, 1920, 1080, include_hidden=True)
+        hidden = {i.name: i.hidden for i in every}
+        self.assertTrue(hidden["Hidden"] and hidden["Inner"])
+        self.assertFalse(hidden["Title"])
+        inner = next(i for i in every if i.name == "Inner")
+        self.assertEqual(inner.ipath, (1, 0))
+        self.assertIsNot(preview.hit(every, inner.x + 1, inner.y + 1), inner)  # can't click it
 
     def test_zindex_paint_order_and_clipping(self):
         model = {"ClassName": "ScreenGui", "Properties": {"IgnoreGuiInset": True},

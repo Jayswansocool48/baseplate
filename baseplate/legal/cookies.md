@@ -1,20 +1,8 @@
 COOKIE POLICY
-Version 2026-10-13
+Version 2026-11-30
 
-Baseplate itself uses no cookies, web storage, tracking pixels or
-fingerprinting.
+Baseplate uses no cookies, web storage, tracking pixels or fingerprinting, and
+it shows no websites. There is nothing to accept or reject.
 
-The Figma tab is different: it is a small browser showing figma.com, and Figma
-sets its own cookies there (to keep you signed in, and whatever else Figma's
-cookie policy describes). Those cookies:
-- are only created if you open the Figma tab,
-- are stored only on this computer, in
-  ~/.var/app/io.github.jayswansocool48.Baseplate/data/baseplate/figma-web,
-- are controlled by Figma: Figma's own cookie banner and settings appear inside
-  the tab, where you can accept or reject them,
-- are deleted by Menu -> Figma -> Sign out, by "Delete all my data...", and by
-  "Uninstall Baseplate...".
-
-Before the Figma tab loads for the first time, it tells you this and waits for
-you to press "Open Figma". That screen is the app's cookie notice; it never
-loads Figma on its own.
+Earlier versions had a Figma tab that showed figma.com, where Figma set its own
+cookies. Version 3.0 removed that tab and deletes those cookies on first start.

@@ -1,9 +1,10 @@
 ACCESSIBILITY
-Version 2026-10-13
+Version 2026-11-30
 
 - Keyboard: every action has a shortcut or is reachable with Tab, arrow keys,
   Enter and F10 (menu). See Main menu -> Keyboard shortcuts.
-  Alt+1, Alt+2 and Alt+3 switch between the Code, Preview and Figma tabs.
+  Alt+1 and Alt+2 switch between the Code and Design tabs. Ctrl+K finds any
+  command by name.
 - Screen readers: every button, list and text area has a spoken name. Icon-only
   buttons also have tooltips (the app's equivalent of alt text). The app icon
   is decorative and the app's name is always shown next to it.
@@ -12,10 +13,12 @@ Version 2026-10-13
 - Sound: every sound comes with a written message, so nothing is said by sound
   alone. Sounds follow your system's event-sound setting at first and can be
   turned off in the menu (Sound effects).
-- GUI Preview: the picture can't be read by a screen reader, so a Layers list
-  next to it names every element, its type and its text. Selecting a layer
-  highlights it. Hovering shows the element's path and size as text.
-- Figma tab: this is Figma's own website; its accessibility is up to Figma.
+- Design tab: the canvas can't be read by a screen reader, so the Layers list
+  beside it names every element and its type, and selecting a layer selects
+  the element. Every property (position, size, colours, text) is a labelled
+  field on the right, so a GUI can be built without the mouse. On the canvas,
+  arrow keys nudge the selected element and single letters pick tools
+  (V, F, T, B, X, I). The selected element's size is written under it.
 - Assistant: Ctrl+J opens it and puts the cursor in the message box. Enter
   sends, Shift+Enter adds a line. Replies are plain selectable text, and every
   code block's buttons (Apply, Insert, New script, Copy) have spoken names.

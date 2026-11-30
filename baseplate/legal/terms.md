@@ -1,9 +1,8 @@
 TERMS OF SERVICE
-Version 2026-10-13
+Version 2026-11-30
 
 1. The app. Baseplate is free software for building Roblox systems: it stores
-scripts and GUIs on your computer, previews GUIs, imports designs from Figma,
-offers an AI assistant, and syncs with Roblox Studio through Rojo.
+scripts and GUIs on your computer, lets you design GUIs, offers an AI assistant, and syncs with Roblox Studio through Rojo.
 
 2. Your content. Everything you create is yours. The app claims no rights to it.
 
@@ -14,11 +13,10 @@ OpenAI: you need your own API key, you pay them for what you use, and you must
 follow their terms and usage policies, including their age requirements.
 Ollama and the models you download for it have their own licenses.
 
-4. Figma. Importing from Figma is optional. When you use it you must also
-follow Figma's terms, and only import designs you have the right to use.
+4. Images. Only use images in your GUIs that you have the right to use.
 
 5. Not affiliated. Baseplate is not made by, affiliated with, or endorsed by
-Roblox Corporation, Figma, Inc., Anthropic, OpenAI or Ollama. "Roblox" and
+Roblox Corporation, Anthropic, OpenAI or Ollama. "Roblox" and
 "Roblox Studio" are trademarks of Roblox Corporation. When you publish to
 Roblox you must follow Roblox's Terms of Use.
 

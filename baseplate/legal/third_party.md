@@ -1,5 +1,5 @@
 THIRD-PARTY SOFTWARE & LICENSES
-Version 2026-10-13
+Version 2026-11-30
 
 Audit of everything the app uses. None of these collect or send data.
 
@@ -11,7 +11,6 @@ Bundled in the app:
 Provided by the GNOME Flatpak runtime (from Flathub, shared with other apps):
 - Python 3 - PSF License
 - GTK 4, libadwaita, GtkSourceView 5, PyGObject - LGPL 2.1 or later
-- WebKitGTK 6 (Figma tab) - LGPL 2.1 / BSD
 - GStreamer (plays the sound effects) - LGPL 2.1 or later
 
 AI assistant (optional, you choose one in Assistant settings):
@@ -22,12 +21,6 @@ AI assistant (optional, you choose one in Assistant settings):
 - OpenAI API (ChatGPT) - only with your own API key, only when you send a
   message. OpenAI's terms and privacy policy apply.
   No AI SDKs are bundled; the app uses Python's built-in urllib.
-
-Online services, only if you open the Figma tab (optional):
-- figma.com, shown in the Figma tab through WebKitGTK. Figma's website runs its
-  own code and cookies there; see Figma's privacy and cookie policies.
-- Figma REST API (api.figma.com) - read-only access to frames you import.
-  No Figma SDK is bundled; the app uses Python's built-in urllib.
 
 Updates: GitHub Pages hosts the app's update repository. No GitHub code runs
 in the app.
@@ -40,9 +33,8 @@ Fonts, icon and sounds:
 - Other icons come from your system icon theme.
 
 What the app is allowed to do (Flatpak permissions), and why:
-- Show windows (Wayland/X11), use the graphics card: to draw the app and the
-  Figma tab.
-- Network: for the Figma tab and Figma imports, for the assistant (Claude,
+- Show windows (Wayland/X11), use the graphics card: to draw the app.
+- Network: for the assistant (Claude,
   ChatGPT, or Ollama on this computer), and for Rojo to talk to Roblox Studio
   on this computer.
 - Sound: for the sound effects (you can turn them off in the menu).
